@@ -1,8 +1,8 @@
 package com.icai.dpi_carrito.controller;
 
-
-import com.icai.dpi_carrito.dto.CarritoRequest;
-import com.icai.dpi_carrito.model.Carrito;
+import com.icai.dpi_carrito.dto.CrearCarritoRequest;
+import com.icai.dpi_carrito.dto.LineaCarritoRequest;
+import com.icai.dpi_carrito.entity.CarritoEntity;
 import com.icai.dpi_carrito.service.CarritoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,41 +20,46 @@ public class CarritoController {
         this.service = service;
     }
 
-    // CREATE
+    // CREATE carrito
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Carrito crear(@Valid @RequestBody CarritoRequest req) {
-        return service.crear(req);
+    public CarritoEntity crearCarrito(@Valid @RequestBody CrearCarritoRequest req) {
+        return service.crearCarrito(req);
     }
 
     // READ ALL
     @GetMapping
-    public List<Carrito> listar() {
-        return service.listar();
+    public List<CarritoEntity> listar() {
+        return service.listarCarritos();
     }
 
     // READ ONE
     @GetMapping("/{idCarrito}")
-    public Carrito obtener(@PathVariable Long idCarrito) {
-        return service.obtener(idCarrito);
+    public CarritoEntity obtener(@PathVariable Long idCarrito) {
+        return service.obtenerCarrito(idCarrito);
     }
 
-    // UPDATE
-    @PutMapping("/{idCarrito}")
-    public Carrito actualizar(@PathVariable Long idCarrito, @Valid @RequestBody CarritoRequest req) {
-        return service.actualizar(idCarrito, req);
-    }
-
-    // DELETE
+    // DELETE carrito
     @DeleteMapping("/{idCarrito}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void borrar(@PathVariable Long idCarrito) {
-        service.borrar(idCarrito);
+        service.borrarCarrito(idCarrito);
+    }
+
+    // ---- NUEVO: añadir línea ----
+    @PostMapping("/{idCarrito}/lineas")
+    public CarritoEntity anadirLinea(@PathVariable Long idCarrito,
+                                     @Valid @RequestBody LineaCarritoRequest req) {
+        return service.anadirLinea(idCarrito, req);
+    }
+
+    // ---- NUEVO: borrar línea ----
+    @DeleteMapping("/{idCarrito}/lineas/{idArticulo}")
+    public CarritoEntity borrarLinea(@PathVariable Long idCarrito,
+                                     @PathVariable Long idArticulo) {
+        return service.borrarLinea(idCarrito, idArticulo);
     }
 
     @GetMapping("/ping")
-    public String ping() {
-        return "OK";
-    }
-
+    public String ping() { return "OK"; }
 }

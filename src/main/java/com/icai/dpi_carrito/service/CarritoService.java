@@ -1,7 +1,7 @@
 package com.icai.dpi_carrito.service;
 
 
-import com.icai.dpi_carrito.dto.CarritoRequest;
+import com.icai.dpi_carrito.dto.CrearCarritoRequest;
 import com.icai.dpi_carrito.model.Carrito;
 import com.icai.dpi_carrito.exception.NotFoundException;
 import org.springframework.stereotype.Service;
@@ -26,7 +26,7 @@ public class CarritoService {
         return precioUnitarioFake(idArticulo) * unidades;
     }
 
-    public Carrito crear(CarritoRequest req) {
+    public Carrito crear(CrearCarritoRequest req) {
         Long idCarrito = idGenerator.getAndIncrement();
         Double precioFinal = calcularPrecioFinal(req.getIdArticulo(), req.getUnidades());
 
@@ -52,7 +52,7 @@ public class CarritoService {
         return c;
     }
 
-    public Carrito actualizar(Long idCarrito, CarritoRequest req) {
+    public Carrito actualizar(Long idCarrito, CrearCarritoRequest req) {
         Carrito existente = obtener(idCarrito);
 
         existente.setIdArticulo(req.getIdArticulo());
